@@ -4,7 +4,9 @@
 I build end-to-end ML systems, agentic AI workflows and streaming data pipelines, and I like taking
 a project all the way from raw data to something deployed.
 
-🔭 Open to **AI / ML engineering** internships and opportunities.
+🔭 Looking for a **six-month final-year (PFE) internship** in AI, data or GenAI, in Casablanca, Rabat or Ben Guerir.
+
+🧵 **[See my portfolio](https://aya04la.github.io/)**: a tapestry that sews itself as you scroll.
 
 ### 💼 Experience
 
@@ -15,10 +17,13 @@ a project all the way from raw data to something deployed.
 
 | Project | What it does | Stack |
 | --- | --- | --- |
-| [**job-market-morocco**](https://github.com/Aya04LA/job-market-morocco) | Weekly pipeline that scrapes Moroccan job boards, extracts skills with NLP, predicts sectors, and serves a Streamlit dashboard with a CV analyzer and AI chatbot. [Live demo](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco) | Python · spaCy · scikit-learn · MLflow · Streamlit · GitHub Actions |
-| [**wolf-evidence-engine**](https://github.com/Aya04LA/wolf-evidence-engine) | Procurement evidence engine: ingests late source files, recomputes findings, flags stale approvals, and proves replays are idempotent | TypeScript · Next.js · MUI · Vitest |
-| [**Smart-Sunflower-Farm-Monitoring-System**](https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System) | Distributed IoT farm monitoring with five communication styles side by side: REST, SOAP, RMI, TCP sockets and Kafka | Java 17 · Jersey · JAX-WS · Kafka · MySQL · Docker |
-| [**cats-vs-dogs-voting**](https://github.com/Aya04LA/cats-vs-dogs-voting) | Microservices voting app: Flask front end, Redis queue, Python worker, Postgres, Node results page | Python · Node.js · Redis · PostgreSQL · Docker Compose |
+| [**job-market-morocco**](https://github.com/Aya04LA/job-market-morocco) | Completed pipeline that scraped Moroccan job boards, extracted skills with NLP and predicted sectors, with a Streamlit dashboard, CV analyzer and AI chatbot. Snapshot of 600 listings from April 2026. [Live demo](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco) | Python · spaCy · scikit-learn · MLflow · Streamlit |
+| [**stego-cnn**](https://github.com/Aya04LA/stego-cnn) | Detects messages hidden in images: CNNs against classical detectors, with an honest result (a 2003 formula beat everything we trained). My half of a two-person project. [Live demo](https://stego-cnn.streamlit.app) | PyTorch · scikit-learn · Streamlit |
+| [**systems-visualized**](https://github.com/Aya04LA/systems-visualized) | Raft consensus you can break in the browser: crash servers, split the network, watch it agree again. [Live demo](https://aya04la.github.io/systems-visualized/) | JavaScript · SVG · fuzz testing |
+| [**job-queue**](https://github.com/Aya04LA/job-queue) | A Postgres job queue where you can kill workers mid-job and watch the work recover | Python · PostgreSQL · Docker |
+| [**wolf-evidence-engine**](https://github.com/Aya04LA/wolf-evidence-engine) | Rechecks procurement findings when source files arrive late, flags stale approvals, and checks that replays change nothing. Built on a hackathon starter kit | TypeScript · Next.js · Vitest |
+| [**Smart-Sunflower-Farm-Monitoring-System**](https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System) | Simulated farm monitoring with five communication styles side by side: REST, SOAP, RMI, TCP sockets and Kafka. Course project, team of two | Java 17 · Jersey · JAX-WS · Kafka · MySQL · Docker |
+| [**cats-vs-dogs-voting**](https://github.com/Aya04LA/cats-vs-dogs-voting) | Voting app in five containers, based on Docker's example-voting-app, with a CI test that casts real votes | Python · Node.js · Redis · PostgreSQL · Docker Compose |
 | **Shinobi HR** | Multi-agent HR screening platform (LangGraph, GPT-4o-mini + Gemini) with FastAPI/Redis microservices, piloted by 3 startups | LangGraph · LangChain · FastAPI · Redis · Supabase |
 
 ### 🛠️ Tech I work with
@@ -37,4 +42,4 @@ a project all the way from raw data to something deployed.
 
 ### 📫 Reach me
 
-[LinkedIn](https://www.linkedin.com/in/ayalaajoul/) · [Hugging Face](https://huggingface.co/yaya11111111111111)
+[Portfolio](https://aya04la.github.io/) · [LinkedIn](https://www.linkedin.com/in/ayalaajoul/) · [Hugging Face](https://huggingface.co/yaya11111111111111)
