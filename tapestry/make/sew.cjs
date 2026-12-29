@@ -26,19 +26,20 @@ const [, , SITE, OUT] = process.argv;
     const inside = ([x, y, X, Y, tall = 0]) => ({ box: b }) => b[3] - b[1] >= tall && b[0] >= x && b[1] >= y && b[2] <= X && b[3] <= Y;
 
     // Project cards: `moves` are parts that get their own layer, picked by where they are sewn (and a least height), or by several such boxes.
+    // 'sky' takes what is sewn before the first piece that reaches the ground.
     const FULL = [-4, 14, 140, 80], CARDS = {
-      'job-market': { visitor: [103, 40, 135, 92] },
-      stego: { seeker: [[16, 30, 65, 92], [44, 36, 67, 58, 12]] },
+      'job-market': { visitor: [98.5, 40, 135, 92] },
+      stego: { seeker: [[16, 30, 53, 92], [44, 36, 67, 58, 12]] },
       raft: { leader: [62, 14, 90, 44], left: [36, 28, 56, 50], right: [72, 28, 96, 50], far1: [10, 34, 34, 56], far2: [96, 34, 122, 56] },
       dispatch: { rider: [54, 20, 135, 92], stars: [4, 36, 34, 54] },
-      sunflower: { sun: [100, 24, 134, 56] },
+      sunflower: { sun: 'sky' },
       wolf: { moon: [4, 18, 30, 44], wolf: [4, 40, 73, 92] },
       votes: { ballot: [58, 44, 74, 63.5], flag1: [34, 24, 58, 50], flag2: [68, 24, 94, 50] },
       shinobi: { scales: [60, 40, 92, 60] },
     };
     for (const [id, moves] of Object.entries(CARDS)) {
       const jobs = scene(id), left = new Set(jobs);
-      for (const [n, b] of Object.entries(moves)) { const m = jobs.filter((j) => left.has(j) && [b].flat(b[0].length ? 1 : 0).some((r) => inside(r)(j))); m.forEach((j) => left.delete(j)); if (!m.length) throw new Error(`${id}: nothing in ${n}`); save(`${id}/${n}`, m, FULL, 6); }
+      for (const [n, b] of Object.entries(moves)) { const ground = jobs.findIndex((j) => j.box[3] > 80), m = b === 'sky' ? jobs.slice(0, ground) : jobs.filter((j) => left.has(j) && [b].flat(b[0].length ? 1 : 0).some((r) => inside(r)(j))); m.forEach((j) => left.delete(j)); if (!m.length) throw new Error(`${id}: nothing in ${n}`); save(`${id}/${n}`, m, FULL, 6); }
       save(`${id}/base`, [...left], FULL, 6);
     }
 
