@@ -23,12 +23,12 @@ const [, , SITE, OUT] = process.argv;
       const t = document.createElement('canvas'); t.width = e - a + 1; t.height = f - b + 1; t.getContext('2d').drawImage(c, -a, -b);
       out[name] = { x: x + a / k, y: y + b / k, w: t.width / k, h: t.height / k, src: t.toDataURL('image/webp', q) };
     };
-    const inside = ([x, y, X, Y]) => ({ box: b }) => b[0] >= x && b[1] >= y && b[2] <= X && b[3] <= Y;
+    const inside = ([x, y, X, Y, tall = 0]) => ({ box: b }) => b[3] - b[1] >= tall && b[0] >= x && b[1] >= y && b[2] <= X && b[3] <= Y;
 
-    // Project cards: `moves` are parts that get their own layer, picked by where they are sewn.
+    // Project cards: `moves` are parts that get their own layer, picked by where they are sewn (and a least height), or by several such boxes.
     const FULL = [-4, 14, 140, 80], CARDS = {
       'job-market': { visitor: [103, 40, 135, 92] },
-      stego: { seeker: [16, 30, 65, 92] },
+      stego: { seeker: [[16, 30, 65, 92], [44, 36, 67, 58, 12]] },
       raft: { leader: [62, 14, 90, 44], left: [36, 28, 56, 50], right: [72, 28, 96, 50], far1: [10, 34, 34, 56], far2: [96, 34, 122, 56] },
       dispatch: { rider: [54, 20, 135, 92], stars: [4, 36, 34, 54] },
       sunflower: { sun: [100, 24, 134, 56] },
@@ -38,7 +38,7 @@ const [, , SITE, OUT] = process.argv;
     };
     for (const [id, moves] of Object.entries(CARDS)) {
       const jobs = scene(id), left = new Set(jobs);
-      for (const [n, b] of Object.entries(moves)) { const m = jobs.filter((j) => left.has(j) && inside(b)(j)); m.forEach((j) => left.delete(j)); if (!m.length) throw new Error(`${id}: nothing in ${n}`); save(`${id}/${n}`, m, FULL, 6); }
+      for (const [n, b] of Object.entries(moves)) { const m = jobs.filter((j) => left.has(j) && [b].flat(b[0].length ? 1 : 0).some((r) => inside(r)(j))); m.forEach((j) => left.delete(j)); if (!m.length) throw new Error(`${id}: nothing in ${n}`); save(`${id}/${n}`, m, FULL, 6); }
       save(`${id}/base`, [...left], FULL, 6);
     }
 

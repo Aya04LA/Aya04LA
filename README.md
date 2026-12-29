@@ -1,6 +1,6 @@
 <a href="https://aya04la.github.io/">
   <picture>
-    <source media="(max-width: 767px)" srcset="tapestry/banner-phone.svg">
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Aya04LA/Aya04LA/main/tapestry/banner-phone.svg">
     <img src="tapestry/banner-wide.svg" width="100%" alt="A tapestry that sews the name Aya Laajoul, while a rider and a dog cross it">
   </picture>
 </a>
@@ -60,7 +60,7 @@ Pick a picture to open its code, or try one live:
 ## Tech I work with
 
 <picture>
-  <source media="(max-width: 767px)" srcset="tapestry/tech-phone.svg">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Aya04LA/Aya04LA/main/tapestry/tech-phone.svg">
   <img src="tapestry/tech-wide.svg" width="100%" alt="Name flags for the tools listed below">
 </picture>
 

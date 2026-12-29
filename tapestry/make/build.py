@@ -1,9 +1,10 @@
 """Step 2: puts the sewn layers together into the animated SVGs of the profile page.
-Usage: python build.py layers.json FONTS_FOLDER OUT_FOLDER   (needs fonttools, brotli and pillow)
+Usage: python build.py layers.json FONTS_FOLDER OUT_FOLDER   (needs fonttools, brotli, pillow)
 Every SVG carries its own pictures and letters, so nothing is loaded from other sites."""
-import base64, io, json, math, sys
+import io, json, math, sys
 from pathlib import Path
-from fontTools import subset
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from PIL import ImageFont
@@ -31,22 +32,22 @@ def width(text, face, size):
     return ImageFont.truetype(io.BytesIO(FACES[face]), 200).getlength(text) * size / 200
 
 
-def faces(**used):
-    css = ""
-    for face, text in used.items():
-        font = TTFont(io.BytesIO(FACES[face])); want = {ord(c) for c in text}
-        assert not want - set(font.getBestCmap()), f"{face} has no {want - set(font.getBestCmap())}"
-        s = subset.Subsetter(subset.Options(layout_features=["kern", "liga"], hinting=False)); s.populate(unicodes=want); s.subset(font)
-        font.flavor = "woff2"; out = io.BytesIO(); font.save(out)
-        css += f'@font-face{{font-family:{face};src:url(data:font/woff2;base64,{base64.b64encode(out.getvalue()).decode()})}}'
-    return css
+PENS = {}
 
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;")
 
 
 def words(text, x, y, size, face="G", fill=IVORY, anchor="middle", extra=""):
-    return f'<text x="{x:g}" y="{y:g}" font-family="{face},Georgia,serif" font-size="{size:g}" fill="{fill}" text-anchor="{anchor}" {extra}>{esc(text)}</text>'
+    """Letters as shapes: a font inside an SVG can arrive after the picture is drawn and leave it blank."""
+    if face not in PENS:
+        f = TTFont(io.BytesIO(FACES[face])); PENS[face] = (f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm)
+    glyphs, cmap, em = PENS[face]; x -= width(text, face, size) / 2 if anchor == "middle" else 0; k = size / em; d = ""
+    for i, c in enumerate(text):
+        pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+        at = x + width(text[:i + 1], face, size) - width(c, face, size)
+        glyphs[cmap[ord(c)]].draw(TransformPen(pen, (k, 0, 0, -k, at, y))); d += pen.getCommands()
+    return f'<path d="{d}" fill="{fill}" {extra}/>'
 
 
 # ---------- cloth and pieces ----------
@@ -90,7 +91,6 @@ def banner(name, w, h, name_at, lines, road, ride_at, needle, radius):
     """name_at: [(word, x, y, scale)], lines: [(text, y, size, colour)], road: (y of the ground, scale), ride_at: (x, scale)"""
     foot, rs = road; length = L["roadLength"] * rs; css, horse = rider(1.05)
     far = length + (w if w > length else 0)
-    css += faces(G="".join(t for t, *_ in lines))
     css += f"#road{{animation:road {length/16:.1f}s linear infinite}}@keyframes road{{to{{transform:translateX({-length:g}px)}}}}"
     css += "#dog{animation:trot .52s ease-in-out infinite alternate}@keyframes trot{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2.2px) rotate(3deg)}}"
     css += f"#b1{{animation:fly 17s linear infinite}}#b2{{animation:fly 23s -9s linear infinite}}@keyframes fly{{from{{transform:translate({-w*.12:g}px,6px)}}30%{{transform:translate({w*.28:g}px,-3px)}}60%{{transform:translate({w*.62:g}px,5px)}}to{{transform:translate({w*1.12:g}px,-4px)}}}}"
@@ -123,11 +123,11 @@ def banner(name, w, h, name_at, lines, road, ride_at, needle, radius):
 
 
 NAMES = lambda s, w: (L["name/Aya"]["w"] * s, L["name/Laajoul"]["w"] * s)
-SCALE, EDGE, BIRDS = 4, 1, (30, 44)
+SCALE, EDGE, BIRDS = 4, 1, (90, 97)
 a, l = NAMES(1.0, 0); gap = 9; left = (288 - a - l - gap) / 2
 banner("banner-wide.svg", 288, 148, [("Aya", left, 20.5, 1.0), ("Laajoul", left + a + gap, 18, 1.0)],
        [("AI and machine learning engineering student in Rabat", 64.5, 9, IVORY), ("Looking for a six-month final-year internship", 75, 8, GOLD)], (130, .62), (150, .74), 14, 3)
-SCALE, EDGE, BIRDS = 5, .75, (26, 58)
+SCALE, EDGE, BIRDS = 5, .75, (110, 116)
 a, l = NAMES(1.02, 0)
 banner("banner-phone.svg", 144, 164, [("Aya", (144 - a) / 2, 15, 1.02), ("Laajoul", (144 - l) / 2, 42, 1.02)],
        [("AI and machine learning student in Rabat", 87.5, 8, IVORY), ("Seeking a six-month internship", 97, 8, GOLD)], (149, .58), (80, .68), 14, 4)
@@ -153,7 +153,7 @@ for file, scene, ground, title, line, order, css in CARDS:
     b = cloth(ground, w, h, 1.6, 14)
     b += f'<g transform="translate({w/2-65.5*k:g} {-19.5*k:g}) scale({k})"><path d="M-10 84.6q19 -1.6 38 0t38 0t38 0t38 0" fill="none" stroke="{GOLD}" stroke-width="1.2" stroke-linecap="round"/>{art}</g>'
     b += f'<rect y="182" width="{w}" height="80" fill="#160a24" fill-opacity=".72"/><path d="M0 182H{w}" stroke="{GOLD}" stroke-width="3" stroke-dasharray="11 4" stroke-linecap="round" class="run"/>'
-    css += ".run{animation:run 2.4s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}" + faces(T=title, G=line)
+    css += ".run{animation:run 2.4s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}"
     assert width(title, "T", 28) < 368 and width(line, "G", 21) < 368, (title, width(line, "G", 21))
     b += words(title, 18, 217, 28, "T", anchor="start") + words(line, 18, 244, 21, "G", "#ffd98a", "start")
     write(f"card-{file}.svg", w, h, css, b, f"{title}: {line}", 14)
@@ -169,7 +169,7 @@ TECH = [("#b8242f", "Machine learning", ["Python", "PyTorch", "scikit-learn", "X
 def flags(name, w, size, radius):
     pad, gap, tall, step = size * .62, size * .5, size * 2.0, size * 3.15
     y, b, i = size * 1.0, "", 0
-    css = faces(G="".join(g + "".join(t) for _, g, t in TECH)) + ".f{transform-box:fill-box;transform-origin:50% 0;animation:f 2.6s ease-in-out infinite alternate}@keyframes f{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}"
+    css = ".f{transform-box:fill-box;transform-origin:50% 0;animation:f 2.6s ease-in-out infinite alternate}@keyframes f{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}"
     for colour, group, items in TECH:
         rows, row, used = [], [], 0
         for t in items:
@@ -197,4 +197,4 @@ flags("tech-wide.svg", 860, 22, 14); flags("tech-phone.svg", 400, 21, 14)
 for file, text, colour in [("portfolio", "See my portfolio", "#a3152c"), ("linkedin", "LinkedIn", "#1f57b0"), ("huggingface", "Hugging Face", "#8a5200")]:
     size = 22; w = round(width(text, "G", size) + 52); h = 52
     b = cloth(colour, w, h, 1.2, 12) + f'<rect x="5" y="5" width="{w-10}" height="{h-10}" rx="8" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="8 4" stroke-linecap="round" class="run"/>' + words(text, w / 2, 33, size)
-    write(f"button-{file}.svg", w, h, faces(G=text) + ".run{animation:run 1.8s linear infinite}@keyframes run{to{stroke-dashoffset:-24}}", b, text, 12)
+    write(f"button-{file}.svg", w, h, ".run{animation:run 1.8s linear infinite}@keyframes run{to{stroke-dashoffset:-24}}", b, text, 12)
