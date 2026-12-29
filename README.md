@@ -1,3 +1,16 @@
+<a href="https://aya04la.github.io/">
+  <picture>
+    <source media="(max-width: 767px)" srcset="tapestry/banner-phone.svg">
+    <img src="tapestry/banner-wide.svg" width="100%" alt="A tapestry that sews the name Aya Laajoul, while a rider and a dog cross it">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://aya04la.github.io/"><img src="tapestry/button-portfolio.svg" width="187" height="52" alt="See my portfolio"></a>
+  <a href="https://www.linkedin.com/in/ayalaajoul/"><img src="tapestry/button-linkedin.svg" width="127" height="52" alt="LinkedIn"></a>
+  <a href="https://huggingface.co/yaya11111111111111"><img src="tapestry/button-huggingface.svg" width="164" height="52" alt="Hugging Face"></a>
+</p>
+
 ## Hi, I'm Aya Laajoul 👋
 
 **AI & Machine Learning Engineering student** at Mohammed V University of Rabat (ISMAGI) 🇲🇦, graduating 2027.
@@ -6,40 +19,65 @@ a project all the way from raw data to something deployed.
 
 🔭 Looking for a **six-month final-year (PFE) internship** in AI, data or GenAI, in Casablanca, Rabat or Ben Guerir.
 
-🧵 **[See my portfolio](https://aya04la.github.io/)**: a tapestry that sews itself as you scroll.
+## Projects
 
-### 💼 Experience
+Pick a picture to open its code, or try one live:
+[Job Market Morocco](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco) ·
+[Stego CNN](https://stego-cnn.streamlit.app) ·
+[Systems, Visualized](https://aya04la.github.io/systems-visualized/)
+
+<p align="center">
+  <a href="https://github.com/Aya04LA/job-market-morocco"><img src="tapestry/card-job-market.svg" width="400" alt="Job Market Morocco: what 600 Moroccan job ads ask for"></a>
+  <a href="https://github.com/Aya04LA/stego-cnn"><img src="tapestry/card-stego.svg" width="400" alt="Stego CNN: finds messages hidden in pictures"></a>
+  <a href="https://github.com/Aya04LA/systems-visualized"><img src="tapestry/card-raft.svg" width="400" alt="Systems, Visualized: break a cluster and watch it recover"></a>
+  <a href="https://github.com/Aya04LA/job-queue"><img src="tapestry/card-dispatch.svg" width="400" alt="Dispatch: a job queue that survives crashes"></a>
+  <a href="https://github.com/Aya04LA/wolf-evidence-engine"><img src="tapestry/card-wolf.svg" width="400" alt="Wolf Evidence Engine: late files make it check again"></a>
+  <a href="https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System"><img src="tapestry/card-sunflower.svg" width="400" alt="Sunflower Farm: five ways for sensors to talk"></a>
+  <a href="https://github.com/Aya04LA/cats-vs-dogs-voting"><img src="tapestry/card-votes.svg" width="400" alt="Cats vs Dogs: one vote through five containers"></a>
+  <img src="tapestry/card-shinobi.svg" width="400" alt="Shinobi HR: several agents weigh each CV">
+</p>
+
+<details>
+<summary><b>What each project does, and what it is built with</b></summary>
+<br>
+
+- [**job-market-morocco**](https://github.com/Aya04LA/job-market-morocco): Completed pipeline that scraped Moroccan job boards, extracted skills with NLP and predicted sectors, with a Streamlit dashboard, CV analyzer and AI chatbot. Snapshot of 600 listings from April 2026. [Live demo](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco)<br>*Python · spaCy · scikit-learn · MLflow · Streamlit*
+- [**stego-cnn**](https://github.com/Aya04LA/stego-cnn): Detects messages hidden in images: CNNs against classical detectors. After short training runs, a 2003 formula still beat everything we trained. My half of a two-person project. [Live demo](https://stego-cnn.streamlit.app)<br>*PyTorch · scikit-learn · Streamlit*
+- [**systems-visualized**](https://github.com/Aya04LA/systems-visualized): Raft consensus you can break in the browser: crash servers, split the network, watch it agree again. [Live demo](https://aya04la.github.io/systems-visualized/)<br>*JavaScript · SVG · fuzz testing*
+- [**job-queue**](https://github.com/Aya04LA/job-queue): A Postgres job queue where you can kill workers mid-job and watch the work recover.<br>*Python · PostgreSQL · Docker*
+- [**wolf-evidence-engine**](https://github.com/Aya04LA/wolf-evidence-engine): Rechecks procurement findings when source files arrive late, flags stale approvals, and checks that replays change nothing. Built on a hackathon starter kit.<br>*TypeScript · Next.js · Vitest*
+- [**Smart-Sunflower-Farm-Monitoring-System**](https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System): Simulated farm monitoring with five communication styles side by side: REST, SOAP, RMI, TCP sockets and Kafka. Course project, team of two.<br>*Java 17 · Jersey · JAX-WS · Kafka · MySQL · Docker*
+- [**cats-vs-dogs-voting**](https://github.com/Aya04LA/cats-vs-dogs-voting): Voting app in five containers, based on Docker's example-voting-app, with a CI test that casts real votes.<br>*Python · Node.js · Redis · PostgreSQL · Docker Compose*
+- **Shinobi HR**: Multi-agent HR screening platform (LangGraph, GPT-4o-mini + Gemini) with FastAPI/Redis microservices, piloted by 3 startups.<br>*LangGraph · LangChain · FastAPI · Redis · Supabase*
+
+</details>
+
+## Experience
 
 - **DevOps & Technical Analysis Intern**, DCM-AG (Switzerland, remote), 2025: OTA updates on Raspberry Pi edge fleets and the Mender migration roadmap
 - **Software Development Intern**, OCP Group (El Jadida), 2024: centralized inventory management system in ASP.NET MVC + SQL
 
-### 🚀 Featured projects
+## Tech I work with
 
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [**job-market-morocco**](https://github.com/Aya04LA/job-market-morocco) | Completed pipeline that scraped Moroccan job boards, extracted skills with NLP and predicted sectors, with a Streamlit dashboard, CV analyzer and AI chatbot. Snapshot of 600 listings from April 2026. [Live demo](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco) | Python · spaCy · scikit-learn · MLflow · Streamlit |
-| [**stego-cnn**](https://github.com/Aya04LA/stego-cnn) | Detects messages hidden in images: CNNs against classical detectors. After short training runs, a 2003 formula still beat everything we trained. My half of a two-person project. [Live demo](https://stego-cnn.streamlit.app) | PyTorch · scikit-learn · Streamlit |
-| [**systems-visualized**](https://github.com/Aya04LA/systems-visualized) | Raft consensus you can break in the browser: crash servers, split the network, watch it agree again. [Live demo](https://aya04la.github.io/systems-visualized/) | JavaScript · SVG · fuzz testing |
-| [**job-queue**](https://github.com/Aya04LA/job-queue) | A Postgres job queue where you can kill workers mid-job and watch the work recover | Python · PostgreSQL · Docker |
-| [**wolf-evidence-engine**](https://github.com/Aya04LA/wolf-evidence-engine) | Rechecks procurement findings when source files arrive late, flags stale approvals, and checks that replays change nothing. Built on a hackathon starter kit | TypeScript · Next.js · Vitest |
-| [**Smart-Sunflower-Farm-Monitoring-System**](https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System) | Simulated farm monitoring with five communication styles side by side: REST, SOAP, RMI, TCP sockets and Kafka. Course project, team of two | Java 17 · Jersey · JAX-WS · Kafka · MySQL · Docker |
-| [**cats-vs-dogs-voting**](https://github.com/Aya04LA/cats-vs-dogs-voting) | Voting app in five containers, based on Docker's example-voting-app, with a CI test that casts real votes | Python · Node.js · Redis · PostgreSQL · Docker Compose |
-| **Shinobi HR** | Multi-agent HR screening platform (LangGraph, GPT-4o-mini + Gemini) with FastAPI/Redis microservices, piloted by 3 startups | LangGraph · LangChain · FastAPI · Redis · Supabase |
+<picture>
+  <source media="(max-width: 767px)" srcset="tapestry/tech-phone.svg">
+  <img src="tapestry/tech-wide.svg" width="100%" alt="Name flags for the tools listed below">
+</picture>
 
-### 🛠️ Tech I work with
+<details>
+<summary><b>The same list as text</b></summary>
+<br>
 
-**ML & data science:** Python · PyTorch · scikit-learn · XGBoost · spaCy · MLflow · pandas
-**Generative & agentic AI:** LangGraph · LangChain · OpenAI / Gemini · RAG · multi-agent systems
-**Data engineering:** SQL · Apache Kafka · MQTT · Redis · PostgreSQL / Supabase · SQLite · web scraping
-**Backend & DevOps:** FastAPI · Flask · Docker · GitHub Actions · GitLab · Linux · Raspberry Pi edge fleets
-**Also:** Java · TypeScript · Next.js · Streamlit
+- **ML & data science:** Python · PyTorch · scikit-learn · XGBoost · spaCy · MLflow · pandas
+- **Generative & agentic AI:** LangGraph · LangChain · OpenAI / Gemini · RAG · multi-agent systems
+- **Data engineering:** SQL · Apache Kafka · MQTT · Redis · PostgreSQL / Supabase · SQLite · web scraping
+- **Backend & DevOps:** FastAPI · Flask · Docker · GitHub Actions · GitLab · Linux · Raspberry Pi edge fleets
+- **Also:** Java · TypeScript · Next.js · Streamlit
 
-### 🏆 Highlights
+</details>
+
+## Highlights
 
 - 🥉 3rd place, Moustaqbaly ISMAGI 2026 (*Yemma*, an AI health prototype)
 - 🤖 VEX Robotics competitor (2023, 2024)
 - 🌍 Arabic (native) · English (fluent) · French (professional) · Chinese (HSK1)
-
-### 📫 Reach me
-
-[Portfolio](https://aya04la.github.io/) · [LinkedIn](https://www.linkedin.com/in/ayalaajoul/) · [Hugging Face](https://huggingface.co/yaya11111111111111)
