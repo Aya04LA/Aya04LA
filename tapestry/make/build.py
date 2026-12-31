@@ -145,6 +145,10 @@ CARDS = [  # file, scene, ground, title, line, moving parts (those before "base"
     ("sunflower", "sunflower", "#1277b0", "Sunflower Farm", "Five ways for sensors to talk", ["sun", "base"], "#sun{transform-origin:115px 41.6px;animation:sun 14s linear infinite}@keyframes sun{to{transform:rotate(360deg)}}"),
     ("votes", "votes", "#b01f63", "Cats vs Dogs", "One vote through five containers", ["ballot", "base", "flag1", "flag2"], wave("flag1", 40, 48, 1) + wave("flag2", 90, 48, .85) + "#ballot{animation:ballot 3.4s ease-in infinite}@keyframes ballot{0%{transform:translateY(-22px);opacity:0}18%{opacity:1}30%,45%{transform:translateY(-6px)}70%{transform:translateY(17px);opacity:1}71%,100%{transform:translateY(17px);opacity:0}}"),
     ("shinobi", "shinobi", "#a3152c", "Shinobi HR", "Several agents weigh each CV", ["base", "scales"], sway("scales", "rotate(-9deg)", "rotate(9deg)", 1.9, "76px 46px")),
+    ("fog", "fog", "#0f6f86", "Fog Mirror", "Breathe on the glass, then draw", ["base", "breath", "heart"], "#breath{animation:breath 3.2s ease-out infinite}@keyframes breath{0%{transform:translateX(-5px);opacity:0}30%,60%{opacity:1}100%{transform:translateX(6px);opacity:0}}" + sway("heart", "scale(.94)", "scale(1.05)", 1.1, "75px 53px")),
+    ("vibeaudit", "vibeaudit", "#8a5200", "VibeAudit", "Catches leaked keys in your code", ["base", "key", "lens"], sway("key", "rotate(-7deg)", "rotate(7deg)", 1.3, "83px 37px") + sway("lens", "translate(-2px,1px)", "translate(2px,-1px)", 2.1, "0 0")),
+    ("bankruptcy", "bankruptcy", "#1f6b46", "Bankruptcy Predictor", "Which companies are at risk, and why", ["base", "tower"], sway("tower", "rotate(-1.5deg)", "rotate(5deg)", 2.2, "117px 84px")),
+    ("weather", "meteo", "#3a4a9c", "Local Weather Station", "A circuit board, a server, a rain model", ["base", "cloud", "bird"], sway("cloud", "translateX(-2px)", "translateX(3px)", 3.2, "0 0") + sway("bird", "translate(-5px,2px)", "translate(4px,-2px)", 1.5, "0 0")),
 ]
 for file, scene, ground, title, line, order, css in CARDS:
     w, h = 400, 262; k = 2.62

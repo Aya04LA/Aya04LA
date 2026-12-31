@@ -24,7 +24,8 @@ a project all the way from raw data to something deployed.
 Pick a picture to open its code, or try one live:
 [Job Market Morocco](https://huggingface.co/spaces/yaya11111111111111/job-market-morocco) ·
 [Stego CNN](https://stego-cnn.streamlit.app) ·
-[Systems, Visualized](https://aya04la.github.io/systems-visualized/)
+[Systems, Visualized](https://aya04la.github.io/systems-visualized/) ·
+[Fog Mirror](https://aya04la.github.io/fog-mirror/)
 
 <p align="center">
   <a href="https://github.com/Aya04LA/job-market-morocco"><img src="tapestry/card-job-market.svg" width="400" alt="Job Market Morocco: what 600 Moroccan job ads ask for"></a>
@@ -34,6 +35,10 @@ Pick a picture to open its code, or try one live:
   <a href="https://github.com/Aya04LA/wolf-evidence-engine"><img src="tapestry/card-wolf.svg" width="400" alt="Wolf Evidence Engine: late files make it check again"></a>
   <a href="https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System"><img src="tapestry/card-sunflower.svg" width="400" alt="Sunflower Farm: five ways for sensors to talk"></a>
   <a href="https://github.com/Aya04LA/cats-vs-dogs-voting"><img src="tapestry/card-votes.svg" width="400" alt="Cats vs Dogs: one vote through five containers"></a>
+  <a href="https://github.com/Aya04LA/fog-mirror"><img src="tapestry/card-fog.svg" width="400" alt="Fog Mirror: breathe on the glass, then draw"></a>
+  <a href="https://github.com/Aya04LA/vibeaudit"><img src="tapestry/card-vibeaudit.svg" width="400" alt="VibeAudit: catches leaked keys in your code"></a>
+  <a href="https://github.com/Aya04LA/finacial_anomaly_detection"><img src="tapestry/card-bankruptcy.svg" width="400" alt="Bankruptcy Predictor: which companies are at risk, and why"></a>
+  <a href="https://github.com/Aya04LA/station-meteo-aya"><img src="tapestry/card-weather.svg" width="400" alt="Local Weather Station: a circuit board, a server, a rain model"></a>
   <img src="tapestry/card-shinobi.svg" width="400" alt="Shinobi HR: several agents weigh each CV">
 </p>
 
@@ -48,6 +53,15 @@ Pick a picture to open its code, or try one live:
 - [**wolf-evidence-engine**](https://github.com/Aya04LA/wolf-evidence-engine): Rechecks procurement findings when source files arrive late, flags stale approvals, and checks that replays change nothing. Built on a hackathon starter kit.<br>*TypeScript · Next.js · Vitest*
 - [**Smart-Sunflower-Farm-Monitoring-System**](https://github.com/Aya04LA/Smart-Sunflower-Farm-Monitoring-System): Simulated farm monitoring with five communication styles side by side: REST, SOAP, RMI, TCP sockets and Kafka. Course project, team of two.<br>*Java 17 · Jersey · JAX-WS · Kafka · MySQL · Docker*
 - [**cats-vs-dogs-voting**](https://github.com/Aya04LA/cats-vs-dogs-voting): Voting app in five containers, based on Docker's example-voting-app, with a CI test that casts real votes.<br>*Python · Node.js · Redis · PostgreSQL · Docker Compose*
+- [**fog-mirror**](https://github.com/Aya04LA/fog-mirror): Your camera as a bathroom mirror: breathe to fog the glass, draw in it, or hide a message in a link. Sound and video never leave your device. [Live demo](https://aya04la.github.io/fog-mirror/)<br>*TypeScript · WebGL2 · MediaPipe*
+- [**vibeaudit**](https://github.com/Aya04LA/vibeaudit): Checks pull requests for leaked keys, invented packages and open databases, and explains each problem in plain words.<br>*Python · GitHub Actions · FastAPI*
+- [**finacial_anomaly_detection**](https://github.com/Aya04LA/finacial_anomaly_detection): Flags companies at risk of bankruptcy and shows why. On companies it had never seen, it found 37 of 44 bankruptcies, but about 4 alerts in 5 are false.<br>*Python · scikit-learn · Streamlit*
+- [**station-meteo-aya**](https://github.com/Aya04LA/station-meteo-aya): My half of a weather station for two: circuit board, Raspberry Pi server, data and a rain model. The demo runs without hardware, and the board isn't ordered yet.<br>*Python · MQTT · Raspberry Pi · KiCad*
+- [**nimbus-station**](https://github.com/Aya04LA/nimbus-station): A weather station to print and solder, with ESP32 firmware tested on a virtual board. Not built yet.<br>*C++ · PlatformIO · MQTT*
+- [**whiteboard**](https://github.com/Aya04LA/whiteboard): A shared whiteboard that keeps working offline and merges when you reconnect, on a CRDT written from scratch.<br>*Python · JavaScript · Redis*
+- [**url-shortener**](https://github.com/Aya04LA/url-shortener): A URL shortener that counts clicks without slowing the redirect.<br>*FastAPI · Redis Streams · PostgreSQL · Docker*
+- [**ratelimiter-lab**](https://github.com/Aya04LA/ratelimiter-lab): Four rate-limiting algorithms facing the same traffic, side by side.<br>*FastAPI · Redis · Lua · Docker*
+- [**stego-edits**](https://github.com/Aya04LA/stego-edits): Marks where a photo was pasted into, copied or erased. A study tool by two people, not proof.<br>*PyTorch · Streamlit*
 - **Shinobi HR**: Multi-agent HR screening platform (LangGraph, GPT-4o-mini + Gemini) with FastAPI/Redis microservices, piloted by 3 startups.<br>*LangGraph · LangChain · FastAPI · Redis · Supabase*
 
 </details>

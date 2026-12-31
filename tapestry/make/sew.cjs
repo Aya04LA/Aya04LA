@@ -36,6 +36,10 @@ const [, , SITE, OUT] = process.argv;
       wolf: { moon: [4, 18, 30, 44], wolf: [4, 40, 73, 92] },
       votes: { ballot: [58, 44, 74, 63.5], flag1: [34, 24, 58, 50], flag2: [68, 24, 94, 50] },
       shinobi: { scales: [60, 40, 92, 60] },
+      fog: { breath: [28, 44, 51, 60], heart: [61, 40, 89, 67] },
+      vibeaudit: { lens: [68, 34, 101, 74, 35], key: [76, 34, 92, 69] },
+      bankruptcy: { tower: [95, 30, 126, 90] },
+      meteo: { bird: [46, 28, 72, 54], cloud: [66, 28, 118, 53] },
     };
     for (const [id, moves] of Object.entries(CARDS)) {
       const jobs = scene(id), left = new Set(jobs);
